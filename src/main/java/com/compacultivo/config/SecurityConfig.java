@@ -30,7 +30,7 @@ public class SecurityConfig {
         http
             // CSRF sigue activo (no se desactiva) pero HTMX necesita el token
             // en una cookie legible por JS para reenviarlo en el header.
-            //.csrf(csrf -> csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()))
+            .csrf(csrf -> csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()))
             .headers(headers -> headers
                 .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
                 .contentTypeOptions(c -> {})

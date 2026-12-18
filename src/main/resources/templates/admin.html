@@ -6,6 +6,16 @@
 <main class="max-w-4xl mx-auto px-7 pt-8 pb-20">
     <div class="text-lg font-semibold mb-1">Panel de administración</div>
     <div class="text-xs text-white/45 mb-6">Aprueba pagos manuales y controla quién entra a la plataforma.</div>
+    <form class="glass rounded-2xl p-5 mb-6 flex flex-col sm:flex-row gap-3 items-stretch sm:items-end"
+          th:action="@{/admin/usuarios/aprobar}" method="post"
+          th:hx-post="@{/admin/usuarios/aprobar}" hx-target="#tabla-usuarios" hx-swap="outerHTML">
+        <div class="flex-1">
+            <label for="emailAprobar" class="block text-xs text-white/50 mb-1">Aprobar un correo (acceso sin pagar)</label>
+            <input type="email" id="emailAprobar" name="email" required placeholder="persona@correo.com"
+                   class="w-full bg-transparent border border-white/15 rounded-lg px-3 py-2 text-sm">
+        </div>
+        <button type="submit" class="bg-neon text-black text-sm rounded-lg px-4 py-2 font-medium">Aprobar correo</button>
+    </form>
     <div th:replace="~{fragments/admin-table :: tabla}"></div>
 </main>
 </body>

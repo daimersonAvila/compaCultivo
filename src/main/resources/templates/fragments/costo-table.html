@@ -9,7 +9,7 @@
             <div class="text-xs text-white/45" th:text="${#lists.size(movimientos)} + ' movimientos'">0 movimientos</div>
         </div>
 
-        <form hx-post="/dashboard/porcentaje" hx-target="#panel-predio" hx-swap="outerHTML"
+        <form th:hx-post="@{/dashboard/porcentaje}" hx-target="#panel-predio" hx-swap="outerHTML"
               class="glass rounded-xl px-4 py-2.5 flex items-center gap-3">
             <input type="hidden" name="predioId" th:value="${predio.id}"/>
             <span class="text-xs text-white/50">% Socio</span>
